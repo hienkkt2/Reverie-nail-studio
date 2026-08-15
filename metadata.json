@@ -1,0 +1,8 @@
+{
+  "name": "Reverie Nail Studio",
+  "description": "Luxury Eastern-Style Head Spa \u0026 Clean Nail Artistry Sanctuary in London.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
