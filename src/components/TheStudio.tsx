@@ -40,27 +40,37 @@ export const TheStudio: React.FC = () => {
           </p>
         </div>
 
-        {/* Studio Full Image Showcase (No obstructing text boxes, full view) */}
+        {/* Studio Full Image Showcase (Expansive high-impact visual frame) */}
         <div
-          className="max-w-5xl mx-auto"
+          className="max-w-6xl mx-auto"
           onMouseEnter={() => setIsAutoPlaying(false)}
           onMouseLeave={() => setIsAutoPlaying(true)}
         >
-          {/* Main Image Frame - unobstructed full image */}
-          <div className="rounded-3xl overflow-hidden shadow-xl border border-[#A99C90]/30 bg-[#F2EEE8] aspect-16/10 sm:aspect-16/9 md:aspect-21/10 relative group">
+          {/* Main Image Frame - Full visual display without cropping */}
+          <div className="rounded-3xl overflow-hidden shadow-2xl border border-[#A99C90]/30 bg-[#26211C] h-[400px] sm:h-[500px] md:h-[600px] lg:h-[680px] relative group">
             {STUDIO_SLIDES.map((slide, index) => {
               const isActive = index === currentSlide;
               return (
                 <div
                   key={slide.id}
-                  className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                  className={`absolute inset-0 flex items-center justify-center transition-opacity duration-700 ease-in-out ${
                     isActive ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
                   }`}
                 >
+                  {/* Ambient Blurred Background to fill the frame harmoniously */}
+                  <img
+                    src={slide.image}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 w-full h-full object-cover blur-2xl scale-115 opacity-40 select-none pointer-events-none"
+                    referrerPolicy="no-referrer"
+                  />
+
+                  {/* Clear Foreground Image with object-contain: 100% full uncropped image */}
                   <img
                     src={slide.image}
                     alt={slide.title}
-                    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-102"
+                    className="relative z-10 max-h-full max-w-full object-contain p-2 sm:p-4 rounded-2xl drop-shadow-2xl transition-transform duration-700 group-hover:scale-[1.01]"
                     referrerPolicy="no-referrer"
                   />
                 </div>
@@ -68,26 +78,26 @@ export const TheStudio: React.FC = () => {
             })}
 
             {/* Prev / Next Floating Arrows */}
-            <div className="absolute top-1/2 -translate-y-1/2 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
+            <div className="absolute top-1/2 -translate-y-1/2 left-4 right-4 sm:left-6 sm:right-6 z-20 flex items-center justify-between pointer-events-none">
               <button
                 onClick={prevSlide}
                 aria-label="Previous Slide"
-                className="pointer-events-auto w-11 h-11 rounded-full bg-[#F2EEE8]/90 hover:bg-[#332C26] hover:text-[#F2EEE8] text-[#332C26] border border-[#A99C90]/40 shadow-lg flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                className="pointer-events-auto w-12 h-12 rounded-full bg-[#F2EEE8]/90 hover:bg-[#332C26] hover:text-[#F2EEE8] text-[#332C26] border border-[#A99C90]/40 shadow-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-xs"
               >
                 <ChevronLeft className="w-6 h-6" />
               </button>
               <button
                 onClick={nextSlide}
                 aria-label="Next Slide"
-                className="pointer-events-auto w-11 h-11 rounded-full bg-[#F2EEE8]/90 hover:bg-[#332C26] hover:text-[#F2EEE8] text-[#332C26] border border-[#A99C90]/40 shadow-lg flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                className="pointer-events-auto w-12 h-12 rounded-full bg-[#F2EEE8]/90 hover:bg-[#332C26] hover:text-[#F2EEE8] text-[#332C26] border border-[#A99C90]/40 shadow-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-xs"
               >
                 <ChevronRight className="w-6 h-6" />
               </button>
             </div>
 
             {/* Slide Index Counter pill at bottom right */}
-            <div className="absolute bottom-4 right-4 z-20">
-              <span className="text-xs font-semibold text-[#332C26] bg-[#F2EEE8]/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#A99C90]/40 shadow-md">
+            <div className="absolute bottom-5 right-5 z-20">
+              <span className="text-xs sm:text-sm font-semibold text-[#332C26] bg-[#F2EEE8]/90 backdrop-blur-md px-4 py-2 rounded-full border border-[#A99C90]/40 shadow-lg">
                 {currentSlide + 1} / {STUDIO_SLIDES.length}
               </span>
             </div>
