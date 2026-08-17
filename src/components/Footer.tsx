@@ -1,14 +1,27 @@
 import React from 'react';
-import { Instagram, Facebook, Phone, MapPin, ExternalLink, Navigation, Clock } from 'lucide-react';
-import { FRESHA_BOOKING_URL, SALON_INFO, GOOGLE_MAPS_URL, FACEBOOK_URL, INSTAGRAM_URL } from '../data/spaData';
+import { Instagram, Facebook, Phone, MapPin, Navigation, Clock } from 'lucide-react';
+import { SALON_INFO, GOOGLE_MAPS_URL, FACEBOOK_URL, INSTAGRAM_URL } from '../data/spaData';
 import { Logo } from './Logo';
 
 interface FooterProps {
   onNavigateTo: (sectionId: string) => void;
   onOpenBooking: () => void;
+  onOpenFullMenu?: () => void;
+  onOpenPolicy?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigateTo }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigateTo, onOpenFullMenu, onOpenPolicy }) => {
+  const handleLinkClick = (sectionId: string) => {
+    if (sectionId === 'policy' && onOpenPolicy) {
+      onOpenPolicy();
+      return;
+    }
+    if (sectionId === 'menu' && onOpenFullMenu) {
+      onOpenFullMenu();
+      return;
+    }
+    onNavigateTo(sectionId);
+  };
   return (
     <footer className="bg-[#332C26] text-[#DBD3C9] relative overflow-hidden pt-16 pb-12 border-t border-[#A99C90]/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
@@ -69,29 +82,25 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateTo }) => {
               Quick Links
             </h4>
             <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
-              <button onClick={() => onNavigateTo('hero')} className="text-left hover:text-[#E3A868] transition-colors font-medium">
+              <button onClick={() => handleLinkClick('hero')} className="text-left hover:text-[#E3A868] transition-colors font-medium">
                 HOME
               </button>
-              <button onClick={() => onNavigateTo('recent-work')} className="text-left hover:text-[#E3A868] transition-colors font-medium">
+              <button onClick={() => handleLinkClick('recent-work')} className="text-left hover:text-[#E3A868] transition-colors font-medium">
                 GALLERY
               </button>
-              <button onClick={() => onNavigateTo('studio')} className="text-left hover:text-[#E3A868] transition-colors font-medium">
+              <button onClick={() => handleLinkClick('studio')} className="text-left hover:text-[#E3A868] transition-colors font-medium">
                 STUDIO
               </button>
-              <button onClick={() => onNavigateTo('menu')} className="text-left hover:text-[#E3A868] transition-colors font-medium">
+              <button onClick={() => handleLinkClick('menu')} className="text-left hover:text-[#E3A868] transition-colors font-medium">
                 PRICES
               </button>
-              <button onClick={() => onNavigateTo('visit')} className="text-left hover:text-[#E3A868] transition-colors font-medium">
+              <button onClick={() => handleLinkClick('visit')} className="text-left hover:text-[#E3A868] transition-colors font-medium">
                 VISIT
               </button>
-              <button onClick={() => onNavigateTo('policy')} className="text-left hover:text-[#E3A868] transition-colors font-medium">
+              <button onClick={() => handleLinkClick('policy')} className="text-left hover:text-[#E3A868] transition-colors font-medium">
                 POLICY
               </button>
-              <a href={FRESHA_BOOKING_URL} target="_blank" rel="noopener noreferrer" className="text-left text-[#E3A868] hover:underline flex items-center gap-1 font-semibold">
-                <span>Book on Fresha</span>
-                <ExternalLink className="w-2.5 h-2.5" />
-              </a>
-              <a href={SALON_INFO.phoneTel} className="text-left hover:text-[#E3A868] transition-colors flex items-center gap-1 font-semibold">
+              <a href={SALON_INFO.phoneTel} className="text-left hover:text-[#E3A868] transition-colors flex items-center gap-1 font-semibold col-span-2 sm:col-span-1">
                 <Phone className="w-2.5 h-2.5 text-[#E3A868]" />
                 <span>020 3143 6868</span>
               </a>
@@ -108,8 +117,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateTo }) => {
               <div className="flex items-start gap-2 text-[#DBD3C9]">
                 <Clock className="w-3.5 h-3.5 text-[#E3A868] shrink-0 mt-0.5" />
                 <div className="space-y-0.5">
-                  <p>Monday: <span className="text-[#E3A868] font-semibold">Closed</span></p>
-                  <p>Tue – Sat: <span className="text-[#F2EEE8] font-semibold">09:30 – 19:30</span></p>
+                  <p>Monday: <span className="text-[#DBD3C9] font-semibold">Closed</span></p>
+                  <p>Tue – Sat: <span className="text-[#F2EEE8] font-semibold">09:30 – 19:00</span></p>
                   <p>Sunday: <span className="text-[#F2EEE8] font-semibold">10:30 – 17:00</span></p>
                 </div>
               </div>
@@ -127,25 +136,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateTo }) => {
               </div>
             </div>
 
-            <div className="pt-2 flex flex-col sm:flex-row gap-2">
-              <a
-                href={FRESHA_BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-[#DBD3C9] hover:bg-[#E3A868] text-[#332C26] px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors shadow-2xs"
-              >
-                <span>Book on Fresha</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-
+            <div className="pt-2">
               <a
                 href={GOOGLE_MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-[#26211C] hover:bg-[#DBD3C9] hover:text-[#332C26] text-[#DBD3C9] px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors border border-[#A99C90]/30"
+                className="inline-flex items-center justify-center gap-2 bg-[#26211C] hover:bg-[#DBD3C9] hover:text-[#332C26] text-[#DBD3C9] px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors border border-[#A99C90]/30"
               >
                 <Navigation className="w-3.5 h-3.5 text-[#E3A868]" />
-                <span>Map</span>
+                <span>Get Directions (Map)</span>
               </a>
             </div>
           </div>

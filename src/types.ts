@@ -1,4 +1,4 @@
-export type ServiceCategory = 'manicure-pedicure' | 'biab' | 'extensions' | 'dipping-powder' | 'add-ons' | 'all';
+export type ServiceCategory = 'manicure' | 'pedicure' | 'combo' | 'biab' | 'extensions-powder' | 'add-ons' | 'all';
 
 export interface ServiceItem {
   id: string;

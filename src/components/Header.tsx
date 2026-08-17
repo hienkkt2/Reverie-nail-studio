@@ -7,6 +7,8 @@ interface HeaderProps {
   onOpenBooking: (serviceId?: string) => void;
   onOpenCart?: () => void;
   onOpenAdminPortal?: () => void;
+  onOpenFullMenu?: () => void;
+  onOpenPolicy?: () => void;
   bookingCount?: number;
   cartCount?: number;
   activeSection: string;
@@ -16,6 +18,8 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   activeSection,
   setActiveSection,
+  onOpenFullMenu,
+  onOpenPolicy,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -31,6 +35,16 @@ export const Header: React.FC<HeaderProps> = ({
   const handleNavClick = (id: string) => {
     setActiveSection(id);
     setMobileMenuOpen(false);
+
+    if (id === 'policy' && onOpenPolicy) {
+      onOpenPolicy();
+      return;
+    }
+    if (id === 'menu' && onOpenFullMenu) {
+      onOpenFullMenu();
+      return;
+    }
+
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
@@ -106,16 +120,6 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-[#F2EEE8] border-b border-[#A99C90]/30 px-6 py-6 space-y-5 animate-in slide-in-from-top-2 duration-200">
-          {/* Rating tag on mobile */}
-          <div className="flex items-center justify-between pb-3 border-b border-[#A99C90]/20">
-            <span className="text-xs text-[#5C5046] tracking-wider uppercase font-medium">Reverie Studio</span>
-            <div className="flex items-center gap-1 bg-[#DBD3C9] px-2.5 py-0.5 rounded-full text-xs text-[#332C26] font-semibold">
-              <span>4.9</span>
-              <Star className="w-3 h-3 fill-[#E3A868] text-[#E3A868]" />
-              <span className="text-[10px] text-[#5C5046] font-normal uppercase">Google</span>
-            </div>
-          </div>
-
           <div className="flex flex-col space-y-3">
             {navItems.map((item) => (
               <button
@@ -138,7 +142,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="w-full flex items-center justify-center gap-2 bg-[#332C26] text-[#F2EEE8] hover:bg-[#E3A868] hover:text-[#332C26] py-3 rounded-full text-xs tracking-widest uppercase font-semibold shadow-xs transition-colors"
             >
               <Calendar className="w-4 h-4" />
-              <span>Book on Fresha</span>
+              <span>Book Now</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
 

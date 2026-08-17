@@ -138,30 +138,14 @@ export const RecentWork: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-12 gap-6">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-[11px] uppercase font-bold tracking-[0.2em] text-[#736557] mb-2">
-              <Sparkles className="w-3.5 h-3.5 text-[#E3A868]" />
-              <span>Studio Portfolio</span>
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#332C26] font-normal leading-tight">
-              Recent Work
-            </h2>
+        <div className="mb-10 sm:mb-12">
+          <div className="inline-flex items-center gap-1.5 text-[11px] uppercase font-bold tracking-[0.2em] text-[#736557] mb-2">
+            <Sparkles className="w-3.5 h-3.5 text-[#E3A868]" />
+            <span>Studio Portfolio</span>
           </div>
-
-          {/* Quick Instagram link at header */}
-          <div className="flex items-center gap-3">
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#F2EEE8] hover:bg-[#332C26] hover:text-[#F2EEE8] text-[#332C26] px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase border border-[#A99C90]/40 transition-all shadow-2xs group"
-            >
-              <Instagram className="w-4 h-4 text-[#E3A868] group-hover:text-[#F2EEE8] transition-colors" />
-              <span>View more on Instagram</span>
-              <ExternalLink className="w-3 h-3 opacity-70" />
-            </a>
-          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#332C26] font-normal leading-tight">
+            Recent Work
+          </h2>
         </div>
 
         {/* Carousel Container */}

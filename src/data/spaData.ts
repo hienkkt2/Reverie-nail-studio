@@ -5,6 +5,7 @@ import studio2Img from '../assets/images/studio2.jpg';
 import studio3Img from '../assets/images/studio3.jpg';
 import studio4Img from '../assets/images/studio4.jpg';
 import studio5Img from '../assets/images/studio5.jpg';
+import nailchanImg from '../assets/images/nailchan.jpg';
 
 export const FRESHA_BOOKING_URL = 'https://www.fresha.com/en-GB/a/reverie-nail-studio-west-wickham-133-high-street-iahgkjhe?pId=2873666';
 export const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/2TzY5SyqYPgQvU237';
@@ -27,7 +28,7 @@ export const SALON_INFO = {
   ratingLabel: '4.9 ⭐ Google',
   openingHours: [
     { days: 'Monday', hours: 'Closed', closed: true },
-    { days: 'Tuesday – Saturday', hours: '09:30 – 19:30', closed: false },
+    { days: 'Tuesday – Saturday', hours: '09:30 – 19:00', closed: false },
     { days: 'Sunday', hours: '10:30 – 17:00', closed: false },
   ]
 };
@@ -168,7 +169,7 @@ export const STUDIO_SLIDES = [
 ];
 
 export const HERO_IMAGES = {
-  hero: studio5Img,
+  hero: nailchanImg,
   nails1: studio3Img,
   nails2: studio4Img,
   interior: studio5Img,
@@ -181,32 +182,32 @@ export const HERO_IMAGES = {
 
 export const FEATURED_MENU_CARDS = [
   {
-    id: 'gel-manicure',
-    title: 'Gel Manicure',
-    price: 'from £33',
-    description: 'Full cuticle care, shaping, gel polish, hand massage and hot towel.',
-    duration: '45 mins',
+    id: 'classic-manicure',
+    title: 'Classic Manicure',
+    price: '£20',
+    description: 'Shaping, cuticle care, exfoliation, hand massage, hot towel and a regular polish.',
+    duration: '30 mins',
   },
   {
     id: 'gel-pedicure',
     title: 'Gel Pedicure',
-    price: 'from £38',
-    description: 'Callus removal, exfoliation, hot towel wrap and hot stone massage.',
+    price: '£38',
+    description: 'Full foot care with cuticle grooming, callus removal, exfoliation, hot towel wrap, hot stone massage and gel polish.',
     duration: '50 mins',
   },
   {
     id: 'biab-overlay',
     title: 'BIAB Overlay',
-    price: 'from £35',
-    description: 'Builder gel over your natural nails for added strength and structure.',
+    price: '£35',
+    description: 'Builder gel applied over your natural nails for added strength and structure. Includes nail prep and colour of your choice.',
     duration: '50 mins',
   },
   {
-    id: 'acrylic-extensions',
-    title: 'Acrylic Extensions with Gel Colour',
-    price: 'from £38',
-    description: 'Sculpted to your desired length and shape, finished with gel colour.',
-    duration: '60 mins',
+    id: 'acrylic-ext-gel',
+    title: 'Acrylic Extensions (Gel)',
+    price: '£38',
+    description: 'Nail enhancements sculpted to your desired length and shape, finish with gel colour for a long-lasting result.',
+    duration: '55 mins',
   },
 ];
 
@@ -223,7 +224,7 @@ export const WHY_REVERIE_ITEMS = [
   },
   {
     id: 'why-3',
-    title: 'Products worth the price',
+    title: 'Premium Products',
     description: 'Gel colour that’s HEMA and TPO free, Aesop at the basin, L’Occitane at the table.',
   },
   {
@@ -234,111 +235,111 @@ export const WHY_REVERIE_ITEMS = [
 ];
 
 export const SERVICES: ServiceItem[] = [
-  // MANICURE & PEDICURE
-  {
-    id: 'gel-pedicure',
-    name: 'Gel Pedicure',
-    category: 'manicure-pedicure',
-    durationMinutes: 50,
-    durationDisplay: '50 mins',
-    priceGBP: 38,
-    priceDisplay: '£38',
-    tagline: 'Pamper your feet with an indulgent treatment that combines essential foot care practices.',
-    description: 'Pamper your feet with an indulgent treatment that combines essential foot care practices. This luxurious gel pedicure includes detailed cuticle grooming, effective callus removal, and gentle exfoliation to reveal softer skin. Enjoy the soothing warmth of a hot towel wrap and the relaxing touch of a hot stone massage, followed by a flawless application of gel polish for a stunning finish. Rejuvenate your feet and step out feeling fresh and fabulous.',
-    highlights: ['Cuticle grooming & callus removal', 'Gentle exfoliation & hot towel wrap', 'Hot stone massage & flawless gel polish'],
-    popular: true
-  },
-  {
-    id: 'gel-mani-pedi',
-    name: 'Gel Mani & Pedi',
-    category: 'manicure-pedicure',
-    durationMinutes: 95,
-    durationDisplay: '1 hour 35 mins • 2 services',
-    priceGBP: 68,
-    priceDisplay: '£68',
-    originalPriceDisplay: '£71',
-    discountBadge: 'Save £3',
-    tagline: 'Experience complete hand and foot care with our Gel Mani & Pedi bundle.',
-    description: 'Experience complete hand and foot care with our Gel Mani & Pedi bundle. Enjoy nail shaping, cuticle care, and exfoliation, followed by a soothing hot towel wrap. Relax with a rejuvenating hot stone massage, finished off with a flawless regular polish. Indulge in this comprehensive treatment that leaves your nails looking their best.',
-    highlights: ['Nail shaping & precision cuticle care', 'Exfoliation, hot towel wrap & hot stone massage', 'Flawless polish application bundle'],
-    popular: true
-  },
+  // MANICURE
   {
     id: 'classic-manicure',
     name: 'Classic Manicure',
-    category: 'manicure-pedicure',
+    category: 'manicure',
     durationMinutes: 30,
     durationDisplay: '30 mins',
     priceGBP: 20,
     priceDisplay: '£20',
-    tagline: 'Transform your hands into a canvas of beauty with our Classic Manicure.',
-    description: 'Transform your hands into a canvas of beauty with our Classic Manicure. Enjoy meticulous shaping and cuticle care, alongside a soothing hand massage that revitalises your skin. Experience gentle exfoliation followed by a pampering hot towel wrap, leaving you feeling refreshed. Finally, choose your favourite regular polish to complete your stunning look. Step out with nails that are perfectly polished and hands that are beautifully nourished.',
-    highlights: ['Meticulous shaping & cuticle care', 'Soothing hand massage & gentle exfoliation', 'Pampering hot towel wrap & regular polish'],
+    tagline: 'Shaping, cuticle care, exfoliation, hand massage, hot towel and regular polish.',
+    description: 'Shaping, cuticle care, exfoliation, hand massage, hot towel and a regular polish.',
+    highlights: ['Shaping & cuticle care', 'Exfoliation & hand massage', 'Hot towel & regular polish'],
     popular: true
   },
   {
-    id: 'classic-pedicure',
-    name: 'Classic Pedicure',
-    category: 'manicure-pedicure',
+    id: 'gel-manicure',
+    name: 'Gel Manicure',
+    category: 'manicure',
     durationMinutes: 45,
     durationDisplay: '45 mins',
     priceGBP: 33,
     priceDisplay: '£33',
-    tagline: 'Treat your feet to a rejuvenating experience that goes beyond the basics.',
-    description: 'Treat your feet to a rejuvenating experience that goes beyond the basics. Our Classic Pedicure includes meticulous shaping, expert cuticle care, and thorough callus removal, leaving your feet smooth and revitalised. Enjoy a gentle exfoliation followed by a soothing hot stone massage, and indulge in a warming hot towel wrap for ultimate relaxation. To finish, choose a regular polish that adds a touch of elegance to your look. Relax and unwind as we pamper your feet in a serene atmosphere.',
-    highlights: ['Meticulous shaping & expert cuticle care', 'Thorough callus removal & gentle exfoliation', 'Soothing hot stone massage & hot towel wrap with regular polish'],
+    tagline: 'Full cuticle care, shaping, gel polish, hand massage and hot towel.',
+    description: 'Full cuticle care, shaping, gel polish, hand massage and hot towel.',
+    highlights: ['Full cuticle care & shaping', 'High-gloss gel polish', 'Hand massage & hot towel'],
     popular: true
   },
   {
-    id: 'classic-mani-pedi',
-    name: 'Classic Mani & Pedi',
-    category: 'manicure-pedicure',
-    durationMinutes: 75,
-    durationDisplay: '1 hour 15 mins • 2 services',
-    priceGBP: 50,
-    priceDisplay: '£50',
-    originalPriceDisplay: '£53',
-    discountBadge: 'Save 6%',
-    tagline: 'Indulge in a complete hand and foot care experience that rejuvenates and refreshes.',
-    description: 'Indulge in a complete hand and foot care experience that rejuvenates and refreshes. This bundle includes nail shaping, meticulous cuticle care, and gentle exfoliation to enhance your skin’s texture. Enjoy a soothing hot towel wrap and a relaxing hot stone massage that melts away tension, followed by a fresh application of regular polish. Treat yourself to essential pampering today!',
-    highlights: ['Nail shaping & meticulous cuticle care', 'Gentle exfoliation & soothing hot towel wrap', 'Relaxing hot stone massage & fresh regular polish'],
-    popular: true
-  },
-  {
-    id: 'gel-colour-only',
-    name: 'Gel Colour only - Hands or Toes',
-    category: 'manicure-pedicure',
+    id: 'gel-colour-hands',
+    name: 'Gel Colour only – Hands',
+    category: 'manicure',
     durationMinutes: 30,
     durationDisplay: '30 mins',
     priceGBP: 28,
     priceDisplay: '£28',
-    tagline: 'Elevate your nail game with a stunning gel polish application that enhances your natural beauty.',
-    description: 'Elevate your nail game with a stunning gel polish application that enhances your natural beauty. Experience a meticulous gel colour treatment for your hands or toes, providing a flawless finish that lasts. Our premium gel polish delivers vibrant colour and a lasting shine, keeping your nails looking immaculate for weeks on end.',
-    highlights: ['Hands or toes options', 'Vibrant colour & high-gloss lasting shine', 'Meticulous and long-lasting gel polish']
+    tagline: 'Nail shaping and gel polish application.',
+    description: 'Nail shaping and gel polish application.',
+    highlights: ['Nail shaping', 'Flawless gel polish application', 'Long-lasting shine']
   },
+
+  // PEDICURE
   {
-    id: 'regular-polish-change',
-    name: 'Regular Polish Change',
-    category: 'manicure-pedicure',
-    durationMinutes: 15,
-    durationDisplay: '15 mins',
-    priceGBP: 'from £10',
-    priceDisplay: 'from £10',
-    tagline: 'Transform your nails with a beautiful new polish that elevates your look.',
-    description: 'Transform your nails with a beautiful new polish that elevates your look. This quick service refreshes your manicure or pedicure, ensuring your hands and feet remain stylish and well-groomed. Perfect for keeping your nails in top condition.',
-    highlights: ['Quick shape and fresh polish coat', 'Hands or feet refresh', 'Keeps nails stylish & well-groomed']
-  },
-  {
-    id: 'manicure-ibx',
-    name: 'Manicure with IBX treatment',
-    category: 'manicure-pedicure',
-    durationMinutes: 40,
-    durationDisplay: '40 mins',
+    id: 'classic-pedicure',
+    name: 'Classic Pedicure',
+    category: 'pedicure',
+    durationMinutes: 45,
+    durationDisplay: '45 mins',
     priceGBP: 33,
     priceDisplay: '£33',
-    tagline: 'Pamper your hands with a rejuvenating manicure that includes the nourishing IBX treatment.',
-    description: 'Pamper your hands with a rejuvenating manicure that includes the nourishing IBX treatment. This service will care for your nails and help improve their strength, leaving you with beautifully polished and healthy-looking hands.',
-    highlights: ['Nourishing IBX strengthening treatment', 'Repairs and protects natural nails', 'Leaves hands beautifully polished & healthy'],
+    tagline: 'Shaping, cuticle care, callus removal, exfoliation, hot stone massage, hot towel wrap and regular polish.',
+    description: 'Shaping, cuticle care, callus removal, exfoliation, hot stone massage, hot towel wrap and a regular polish.',
+    highlights: ['Shaping & cuticle care', 'Callus removal & exfoliation', 'Hot stone massage, hot towel wrap & regular polish'],
+    popular: true
+  },
+  {
+    id: 'gel-pedicure',
+    name: 'Gel Pedicure',
+    category: 'pedicure',
+    durationMinutes: 50,
+    durationDisplay: '50 mins',
+    priceGBP: 38,
+    priceDisplay: '£38',
+    tagline: 'Full foot care with cuticle grooming, callus removal, exfoliation, hot towel wrap, hot stone massage and gel polish.',
+    description: 'Full foot care with cuticle grooming, callus removal, exfoliation, hot towel wrap, hot stone massage and gel polish.',
+    highlights: ['Full foot & cuticle grooming', 'Callus removal & exfoliation', 'Hot towel wrap, hot stone massage & gel polish'],
+    popular: true
+  },
+  {
+    id: 'gel-colour-toes',
+    name: 'Gel Colour only – Toes',
+    category: 'pedicure',
+    durationMinutes: 30,
+    durationDisplay: '30 mins',
+    priceGBP: 28,
+    priceDisplay: '£28',
+    tagline: 'Toe nails shaping and gel polish application.',
+    description: 'Toe nails shaping and gel polish application.',
+    highlights: ['Toe nails shaping', 'Flawless gel polish application', 'Long-lasting shine']
+  },
+
+  // COMBO
+  {
+    id: 'classic-mani-pedi',
+    name: 'Classic Mani + Pedi',
+    category: 'combo',
+    durationMinutes: 75,
+    durationDisplay: '1 hour 15 mins',
+    priceGBP: 50,
+    priceDisplay: '£50',
+    tagline: 'Full hand and foot care including nail shaping, cuticle care, exfoliation, hot towel wrap, hot stone massage and regular polish.',
+    description: 'Full hand and foot care including nail shaping, cuticle care, exfoliation, hot towel wrap, hot stone massage and regular polish.',
+    highlights: ['Full hand and foot care', 'Exfoliation & cuticle care', 'Hot towel wrap, hot stone massage & regular polish'],
+    popular: true
+  },
+  {
+    id: 'gel-mani-pedi',
+    name: 'Gel Mani + Pedi',
+    category: 'combo',
+    durationMinutes: 95,
+    durationDisplay: '1 hour 35 mins',
+    priceGBP: 68,
+    priceDisplay: '£68',
+    tagline: 'A complete hand and foot refresh with nail shaping, cuticle care, exfoliation, hot towel wrap, hot stone massage and gel polish.',
+    description: 'A complete hand and foot refresh with nail shaping, cuticle care, exfoliation, hot towel wrap, hot stone massage and gel polish.',
+    highlights: ['Complete hand & foot refresh', 'Cuticle care & exfoliation', 'Hot towel wrap, hot stone massage & gel polish'],
     popular: true
   },
 
@@ -351,154 +352,143 @@ export const SERVICES: ServiceItem[] = [
     durationDisplay: '50 mins',
     priceGBP: 35,
     priceDisplay: '£35',
-    tagline: 'Transform your nails with our exceptional BIAB Overlay, designed to enhance strength and structure.',
-    description: 'Transform your nails with our exceptional BIAB Overlay, designed to enhance strength and structure while maintaining a natural look. This service includes thorough nail preparation and allows you to choose your favourite colour, ensuring a stunning finish that suits your style.',
-    highlights: ['Builder In A Bottle strength & apex reinforcement', 'Thorough professional nail preparation', 'Choice of colour for a stunning natural look'],
+    tagline: 'Builder gel applied over your natural nails for added strength and structure.',
+    description: 'Builder gel applied over your natural nails for added strength and structure. Includes nail prep and colour of your choice.',
+    highlights: ['Builder gel apex & strength', 'Protects & reinforces natural nails', 'Nail prep & choice of colour included'],
     popular: true
   },
   {
     id: 'biab-infill',
     name: 'BIAB Infill',
     category: 'biab',
-    durationMinutes: 40,
-    durationDisplay: '40 mins',
+    durationMinutes: 45,
+    durationDisplay: '45 mins',
     priceGBP: 32,
     priceDisplay: '£32',
-    tagline: 'Revitalize your nails with our expert maintenance service designed specifically for your BIAB set.',
-    description: 'Revitalize your nails with our expert maintenance service designed specifically for your BIAB set. This treatment includes filling in new growth, reshaping your nails to perfection, and applying a fresh coat of gel colour for a stunning finish.',
-    highlights: ['Fills in new natural growth', 'Reshaping & balancing to perfection', 'Fresh coat of gel colour'],
+    tagline: 'Maintenance for your existing BIAB set.',
+    description: 'Maintenance for your existing BIAB set. Includes fill of new growth, reshaping, and fresh gel colour application.',
+    highlights: ['Fill of new natural growth', 'Reshaping & balancing', 'Fresh gel colour application'],
     popular: true
   },
 
-  // NAIL EXTENSIONS (ACRYLIC & OMBRÉ)
+  // EXTENSIONS & DIPPING POWDER
   {
-    id: 'acrylic-extensions-gel',
-    name: 'Acrylic Extensions with Gel Colour',
-    category: 'extensions',
+    id: 'acrylic-ext-regular',
+    name: 'Acrylic Extensions with Regular Polish',
+    category: 'extensions-powder',
     durationMinutes: 50,
     durationDisplay: '50 mins',
-    priceGBP: 38,
-    priceDisplay: '£38',
-    tagline: 'Transform your nails with beautiful extensions shaped to your unique style.',
-    description: 'Transform your nails with beautiful extensions shaped to your unique style. Our expert team sculpts acrylic enhancements to your desired length and finish with high-gloss gel colour.',
-    highlights: ['Sculpted to desired length & shape', 'Meticulous preparation', 'Vibrant long-lasting gel colour'],
-    popular: true
-  },
-  {
-    id: 'acrylic-infill-gel',
-    name: 'Acrylic Infill with Gel Colour',
-    category: 'extensions',
-    durationMinutes: 45,
-    durationDisplay: '45 mins',
-    priceGBP: 35,
-    priceDisplay: '£35',
-    tagline: 'Revitalize your acrylic nails with our exceptional infill service, expertly crafted to keep your manicure looking flawless.',
-    description: 'Revitalize your acrylic nails with our exceptional infill service, expertly crafted to keep your manicure looking flawless. This treatment effectively addresses new growth while providing reshaping for the perfect finish. Choose from a vibrant selection of gel colours to complement your unique style.',
-    highlights: ['Addresses new growth effectively', 'Expert reshaping for a perfect finish', 'Vibrant selection of gel colours'],
-    popular: true
-  },
-  {
-    id: 'acrylic-extensions-regular',
-    name: 'Acrylic Extensions with Regular Polish',
-    category: 'extensions',
-    durationMinutes: 45,
-    durationDisplay: '45 mins',
     priceGBP: 33,
     priceDisplay: '£33',
-    tagline: 'Transform your look with stunning nail enhancements tailored to your preferred length and shape.',
-    description: 'Transform your look with stunning nail enhancements tailored to your preferred length and shape. Our treatment includes meticulous nail preparation followed by a regular polish of your choice.',
-    highlights: ['Tailored to preferred length and shape', 'Meticulous nail preparation', 'Choice of classic regular polish']
+    tagline: 'Nail enhancements customised to your desired length and shape.',
+    description: 'Nail enhancements customised to your desired length and shape. Including nail prep and a regular polish of your choice.',
+    highlights: ['Customised length and shape', 'Meticulous nail prep', 'Choice of regular polish']
+  },
+  {
+    id: 'acrylic-ext-gel',
+    name: 'Acrylic Extensions with Gel Colour',
+    category: 'extensions-powder',
+    durationMinutes: 55,
+    durationDisplay: '55 mins',
+    priceGBP: 38,
+    priceDisplay: '£38',
+    tagline: 'Nail enhancements sculpted to your desired length and shape, finished with gel colour.',
+    description: 'Nail enhancements sculpted to your desired length and shape, finish with gel colour for a long-lasting result.',
+    highlights: ['Sculpted length & shape', 'Long-lasting high-gloss gel colour', 'Durable, beautiful finish'],
+    popular: true
   },
   {
     id: 'acrylic-infill-regular',
     name: 'Acrylic Infill with Regular Polish',
-    category: 'extensions',
+    category: 'extensions-powder',
     durationMinutes: 40,
     durationDisplay: '40 mins',
     priceGBP: 30,
     priceDisplay: '£30',
-    tagline: 'Revitalize your acrylic nails with our infill service, designed to keep your manicure looking flawless.',
-    description: 'Revitalize your acrylic nails with our infill service, designed to keep your manicure looking flawless. This treatment includes a fill to address new growth, expert reshaping for a perfect finish, and a selection of regular polish to suit your style. Enjoy beautifully maintained nails.',
-    highlights: ['Fill to address new growth', 'Expert reshaping for a perfect finish', 'Selection of regular polish to suit your style']
+    tagline: 'Maintenance for your acrylic set with regular polish.',
+    description: 'Maintenance for your acrylic set. Includes fill of new growth, reshaping, and finish with your choice of regular polish.',
+    highlights: ['Fill of new growth', 'Reshaping & balancing', 'Finish with regular polish']
+  },
+  {
+    id: 'acrylic-infill-gel',
+    name: 'Acrylic Infill with Gel Colour',
+    category: 'extensions-powder',
+    durationMinutes: 45,
+    durationDisplay: '45 mins',
+    priceGBP: 35,
+    priceDisplay: '£35',
+    tagline: 'Maintenance for your acrylic set with fresh gel colour.',
+    description: 'Maintenance for your acrylic set. Includes fill of new growth, reshaping, and finish with your choice of gel colour.',
+    highlights: ['Fill of new growth', 'Reshaping to perfection', 'Finish with fresh gel colour'],
+    popular: true
   },
   {
     id: 'full-set-ombre',
     name: 'Full Set Ombré',
-    category: 'extensions',
-    durationMinutes: 50,
-    durationDisplay: '50 mins',
+    category: 'extensions-powder',
+    durationMinutes: 55,
+    durationDisplay: '55 mins',
     priceGBP: 40,
     priceDisplay: '£40',
-    tagline: 'Transform your nails with a beautiful blend of colours that seamlessly transitions from one hue to another.',
-    description: 'Transform your nails with a beautiful blend of colours that seamlessly transitions from one hue to another. Each nail is expertly shaped to your desired length and finished with a stunning soft ombré effect, giving your hands a chic and elegant look.',
-    highlights: ['Seamless blend of colours', 'Expertly shaped to desired length', 'Stunning soft ombré effect'],
+    tagline: 'Nail enhancements finished with a soft blended ombré effect.',
+    description: 'Nail enhancements shaped to your desired length and finished with a soft blended ombré effect.',
+    highlights: ['Shaped to desired length', 'Soft blended ombré gradient', 'Seamless, chic aesthetic'],
     popular: true
   },
   {
     id: 'infill-ombre',
     name: 'Infill Ombré',
-    category: 'extensions',
-    durationMinutes: 40,
-    durationDisplay: '40 mins',
+    category: 'extensions-powder',
+    durationMinutes: 45,
+    durationDisplay: '45 mins',
     priceGBP: 37,
     priceDisplay: '£37',
-    tagline: 'Revitalize your nails with our infill ombré service, designed to maintain the beauty of your existing ombré set.',
-    description: 'Revitalize your nails with our infill ombré service, designed to maintain the beauty of your existing ombré set. Enjoy a thorough refill and precise shaping, topped off with a flawlessly blended ombré finish that will leave your nails looking stunning.',
-    highlights: ['Thorough ombré refill', 'Precise shaping & structure rebalance', 'Flawlessly blended ombré finish']
+    tagline: 'Maintenance for your existing ombré set.',
+    description: 'Maintenance for your existing ombré set, including refill, shaping and a seamless blended ombré finish.',
+    highlights: ['Refill for existing ombré set', 'Reshaping & balance', 'Seamless blended ombré finish']
   },
-
-  // DIPPING POWDER
   {
     id: 'dipping-powder-overlay',
     name: 'Dipping Powder Overlay',
-    category: 'dipping-powder',
+    category: 'extensions-powder',
     durationMinutes: 45,
     durationDisplay: '45 mins',
     priceGBP: 35,
     priceDisplay: '£35',
-    tagline: 'Elevate your nail game with our lightweight dipping powder overlay.',
-    description: 'Elevate your nail game with our lightweight dipping powder overlay. This innovative treatment not only enhances the beauty of your natural nails but also adds exceptional strength. Choose from a stunning array of colours to express your unique style, ensuring a flawless and long-lasting finish that leaves your nails looking fabulous and feeling resilient.',
-    highlights: ['Lightweight & adds exceptional strength', 'Stunning array of colours', 'Flawless, resilient & long-lasting finish'],
+    tagline: 'A lightweight dipping powder overlay that adds strength to natural nails.',
+    description: 'A lightweight dipping powder overlay that adds strength to natural nails, finish with your choice of colour.',
+    highlights: ['Lightweight natural nail overlay', 'Adds resilience & strength', 'Finish with choice of colour'],
     popular: true
   },
   {
     id: 'dipping-powder-extensions',
     name: 'Dipping Powder Extensions',
-    category: 'dipping-powder',
+    category: 'extensions-powder',
     durationMinutes: 50,
     durationDisplay: '50 mins',
     priceGBP: 37,
     priceDisplay: '£37',
-    tagline: 'Transform your nails with stunning colour and added length through our innovative dipping powder technique.',
-    description: 'Transform your nails with stunning colour and added length through our innovative dipping powder technique. Your extensions are expertly shaped to fit your personal style, providing a strong and long-lasting finish. Experience vibrant hues and exceptional durability, ensuring your nails look fabulous for weeks to come.',
-    highlights: ['Added length with dipping powder', 'Expertly shaped to personal style', 'Vibrant hues & exceptional durability']
-  },
-
-  // ADD-ONS
-  {
-    id: 'addon-nail-repair',
-    name: 'Nail repair',
-    category: 'add-ons',
-    durationMinutes: 15,
-    durationDisplay: '15 mins',
-    priceGBP: 5,
-    priceDisplay: '£5',
-    tagline: 'Quick and gentle repair for broken, chipped or cracked nails.',
-    description: 'Quick and gentle repair for broken, chipped or cracked nails to restore strength and seamless beauty to your manicure.',
-    highlights: ['Quick 15-minute repair', 'Restores strength & beauty', 'Seamless fix for chipped or cracked nails']
-  },
-  {
-    id: 'addon-removal-only',
-    name: 'Removal only',
-    category: 'add-ons',
-    durationMinutes: 20,
-    durationDisplay: '15 mins - 20 mins',
-    priceGBP: 'from £10',
-    priceDisplay: 'from £10',
-    tagline: 'Experience a gentle and professional removal of gel polish or acrylic extensions.',
-    description: 'Experience a gentle and professional removal of gel polish or acrylic extensions. Our expert team at Reverie Nail Studio ensures a safe process that protects your natural nails while effectively removing any old enhancements.',
-    highlights: ['Safe and gentle removal process', 'Protects natural nail beds', 'Suitable for gel polish or acrylic extensions']
+    tagline: 'Added length with dipping powder colour, shaped to your desired style.',
+    description: 'Added length with dipping powder colour, shaped to your desired style for a strong, long-lasting finish.',
+    highlights: ['Added length with dipping powder', 'Custom shaped to your style', 'Strong, durable finish']
   }
+];
+
+export interface AddonItem {
+  id: string;
+  name: string;
+  price: string;
+  priceNum: number;
+}
+
+export const ADD_ONS_LIST: AddonItem[] = [
+  { id: 'french-tips', name: 'French Tips', price: '£5', priceNum: 5 },
+  { id: 'nail-art', name: 'Nail Art', price: 'From £5', priceNum: 5 },
+  { id: 'cat-eye-chrome', name: 'Cat eye / Chrome Polish', price: 'From £5', priceNum: 5 },
+  { id: 'removal-only', name: 'Removal Only', price: '£10 – £15', priceNum: 10 },
+  { id: 'removal-with-app', name: 'Removal with Application', price: '£3 – £5', priceNum: 3 },
+  { id: 'hand-foot-mask', name: 'Hand / Foot Mask', price: '£5', priceNum: 5 },
+  { id: 'regular-polish', name: 'Regular Polish – Hands or Toes', price: '£10 – £15', priceNum: 10 },
 ];
 
 export const GALLERY_ITEMS: GalleryItem[] = [
@@ -553,7 +543,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     price: '£38',
     badge: 'Popular',
     highlights: ['Sculpted to desired length & shape', 'Meticulous preparation', 'Vibrant long-lasting gel colour'],
-    serviceIdToBook: 'acrylic-extensions-gel'
+    serviceIdToBook: 'acrylic-ext-gel'
   },
   {
     id: 'spotlight-full-set-ombre',

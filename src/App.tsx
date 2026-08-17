@@ -17,6 +17,8 @@ import { LocationContact } from './components/LocationContact';
 import { Footer } from './components/Footer';
 import { BookingModal } from './components/BookingModal';
 import { AdminBookingPortal } from './components/AdminBookingPortal';
+import { FullMenuModal } from './components/FullMenuModal';
+import { SalonPolicyModal } from './components/SalonPolicyModal';
 import { BookingRecord } from './types';
 
 const INITIAL_BOOKINGS: BookingRecord[] = [
@@ -57,6 +59,8 @@ const INITIAL_BOOKINGS: BookingRecord[] = [
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
   const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [isFullMenuOpen, setIsFullMenuOpen] = useState(false);
+  const [isPolicyModalOpen, setIsPolicyModalOpen] = useState(false);
   const [selectedBookingServiceId, setSelectedBookingServiceId] = useState<string | undefined>(undefined);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
 
@@ -116,6 +120,8 @@ export default function App() {
         onOpenBooking={handleOpenBooking}
         onOpenCart={() => handleOpenBooking()}
         onOpenAdminPortal={() => setIsAdminOpen(true)}
+        onOpenFullMenu={() => setIsFullMenuOpen(true)}
+        onOpenPolicy={() => setIsPolicyModalOpen(true)}
         bookingCount={bookings.length}
         cartCount={0}
         activeSection={activeSection}
@@ -128,6 +134,7 @@ export default function App() {
         <Hero
           onOpenBooking={handleOpenBooking}
           onNavigateTo={handleNavigateTo}
+          onOpenFullMenu={() => setIsFullMenuOpen(true)}
         />
 
         {/* 2. Recent Work Section */}
@@ -137,7 +144,10 @@ export default function App() {
         <TheStudio />
 
         {/* 4. Service Menu (Featured 4 Cards & View Full Menu Link) */}
-        <ServiceMenu onOpenBooking={handleOpenBooking} />
+        <ServiceMenu
+          onOpenBooking={handleOpenBooking}
+          onOpenFullMenu={() => setIsFullMenuOpen(true)}
+        />
 
         {/* 5. Client Reviews & Stories (4.9 Rating) */}
         <Reviews />
@@ -152,13 +162,27 @@ export default function App() {
         <LocationContact />
 
         {/* 9. Salon Policy & Standards (Right below Google Map) */}
-        <SalonPolicy />
+        <SalonPolicy onOpenPolicyModal={() => setIsPolicyModalOpen(true)} />
       </main>
 
       {/* Footer */}
       <Footer
         onNavigateTo={handleNavigateTo}
         onOpenBooking={() => handleOpenBooking()}
+        onOpenFullMenu={() => setIsFullMenuOpen(true)}
+        onOpenPolicy={() => setIsPolicyModalOpen(true)}
+      />
+
+      {/* Full Price Menu & Treatments Modal */}
+      <FullMenuModal
+        isOpen={isFullMenuOpen}
+        onClose={() => setIsFullMenuOpen(false)}
+      />
+
+      {/* Salon Policy Modal */}
+      <SalonPolicyModal
+        isOpen={isPolicyModalOpen}
+        onClose={() => setIsPolicyModalOpen(false)}
       />
 
       {/* Interactive Online Booking Engine Modal */}

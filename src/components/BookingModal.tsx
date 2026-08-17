@@ -28,10 +28,19 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [selectedDate, setSelectedDate] = useState<string>('2026-08-14');
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<string>('11:00 AM');
   
-  // Custom Addons & Tea
-  const [teaPreference, setTeaPreference] = useState<string>('Organic Honey Chrysanthemum');
+  // Custom Addons & Preferences
   const [customAddons, setCustomAddons] = useState<string[]>([]);
-  const [hairType, setHairType] = useState<string>('Medium / Straight');
+  const [nailShapePreference, setNailShapePreference] = useState<string>('Almond / Oval');
+
+  const NAIL_ADDONS = [
+    { id: 'french-tips', name: 'French Tips', price: '£5', priceNum: 5 },
+    { id: 'nail-art', name: 'Nail Art', price: 'From £5', priceNum: 5 },
+    { id: 'cat-eye-chrome', name: 'Cat eye / Chrome Polish', price: 'From £5', priceNum: 5 },
+    { id: 'removal-only', name: 'Removal Only', price: '£10 – £15', priceNum: 10 },
+    { id: 'removal-with-app', name: 'Removal with Application', price: '£3 – £5', priceNum: 3 },
+    { id: 'hand-foot-mask', name: 'Hand / Foot Mask', price: '£5', priceNum: 5 },
+    { id: 'regular-polish', name: 'Regular Polish – Hands or Toes', price: '£10 – £15', priceNum: 10 },
+  ];
 
   // Contact Info
   const [clientName, setClientName] = useState('');
@@ -54,20 +63,25 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     }
   };
 
-  const toggleAddon = (addon: string) => {
-    if (customAddons.includes(addon)) {
-      setCustomAddons(customAddons.filter((a) => a !== addon));
+  const toggleAddon = (addonId: string) => {
+    if (customAddons.includes(addonId)) {
+      setCustomAddons(customAddons.filter((a) => a !== addonId));
     } else {
-      setCustomAddons([...customAddons, addon]);
+      setCustomAddons([...customAddons, addonId]);
     }
   };
 
   // Calculate Totals
   const selectedServices = SERVICES.filter((s) => selectedServiceIds.includes(s.id));
-  const subtotalGBP = selectedServices.reduce((sum, s) => {
+  const servicesTotal = selectedServices.reduce((sum, s) => {
     const p = typeof s.priceGBP === 'number' ? s.priceGBP : parseFloat(String(s.priceGBP).replace(/[^0-9.]/g, '')) || 0;
     return sum + p;
   }, 0);
+  const addonsTotal = customAddons.reduce((sum, addonId) => {
+    const item = NAIL_ADDONS.find(a => a.id === addonId);
+    return sum + (item ? item.priceNum : 0);
+  }, 0);
+  const subtotalGBP = servicesTotal + addonsTotal;
   const totalDuration = selectedServices.reduce((sum, s) => sum + (s.durationMinutes || 30), 0);
 
   const availableDates = [
@@ -94,6 +108,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     setBookingRef(randomRef);
     setIsConfirmed(true);
 
+    const addonNames = customAddons.map(id => NAIL_ADDONS.find(a => a.id === id)?.name).filter(Boolean);
+
     const newRecord: BookingRecord = {
       id: randomRef,
       clientName: clientName || 'Valued Guest',
@@ -103,9 +119,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       therapistName: THERAPISTS.find((t) => t.id === therapistId)?.name || 'Reverie Specialist',
       date: selectedDate,
       timeSlot: selectedTimeSlot,
-      teaPreference,
-      hairType,
-      notes,
+      teaPreference: nailShapePreference,
+      hairType: addonNames.length > 0 ? `Add-ons: ${addonNames.join(', ')}` : 'No Add-ons',
+      notes: notes ? `${notes} ${addonNames.length > 0 ? `| Add-ons: ${addonNames.join(', ')}` : ''}` : (addonNames.length > 0 ? `Add-ons: ${addonNames.join(', ')}` : ''),
       totalGBP: subtotalGBP,
       status: 'Confirmed',
       createdAt: new Date().toISOString(),
@@ -457,61 +473,71 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 </div>
               )}
 
-              {/* STEP 3: PERSONALIZATION & TEA */}
+              {/* STEP 3: ADD-ONS & NAIL PREFERENCES */}
               {step === 3 && (
                 <div className="space-y-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="font-serif text-2xl font-light text-[#2C2015]">Custom Ritual Preferences</h3>
-                      <p className="text-xs text-[#7A644D]">Tailor your tea service and scalp treatments.</p>
+                      <h3 className="font-serif text-2xl font-light text-[#2C2015]">Add-ons & Customisation</h3>
+                      <p className="text-xs text-[#7A644D]">Select any optional add-ons or nail preferences.</p>
                     </div>
                     <span className="text-xs font-bold text-[#8C7355] bg-[#EADCC9] px-3 py-1 rounded-full">
                       Step 3 of 4
                     </span>
                   </div>
 
-                  {/* Botanical Tea Selection */}
+                  {/* Nail Add-ons Selection */}
                   <div className="space-y-2">
                     <label className="text-xs font-bold uppercase tracking-wider text-[#3D2E1E] flex items-center gap-1.5">
-                      <Coffee className="w-3.5 h-3.5 text-amber-700" />
-                      Complimentary Botanical Tea Pairing
+                      <Sparkles className="w-3.5 h-3.5 text-amber-700" />
+                      Add-on Treatments
                     </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      {[
-                        'Organic Honey Chrysanthemum',
-                        'Calming Lavender Rose Bath Tea',
-                        'Iced Botanical Lemongrass & Mint',
-                      ].map((tea) => (
-                        <button
-                          key={tea}
-                          type="button"
-                          onClick={() => setTeaPreference(tea)}
-                          className={`p-3 rounded-2xl border text-left text-xs transition-all ${
-                            teaPreference === tea
-                              ? 'bg-[#EADCC9] border-[#8C7355] font-semibold text-[#3D2E1E]'
-                              : 'bg-[#FAF7F2] border-[#E8DFD1] text-[#6E5A44]'
-                          }`}
-                        >
-                          {tea}
-                        </button>
-                      ))}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {NAIL_ADDONS.map((addon) => {
+                        const isChecked = customAddons.includes(addon.id);
+                        return (
+                          <div
+                            key={addon.id}
+                            onClick={() => toggleAddon(addon.id)}
+                            className={`p-3.5 rounded-2xl border text-left text-xs transition-all flex items-center justify-between cursor-pointer ${
+                              isChecked
+                                ? 'bg-[#EADCC9] border-[#8C7355] font-semibold text-[#3D2E1E] shadow-xs'
+                                : 'bg-[#FAF7F2] border-[#E8DFD1] text-[#6E5A44] hover:bg-[#F5EBE0]'
+                            }`}
+                          >
+                            <div className="flex items-center gap-2.5">
+                              <div
+                                className={`w-4 h-4 rounded-md border flex items-center justify-center text-[10px] ${
+                                  isChecked ? 'bg-[#4A3B2C] border-[#4A3B2C] text-amber-300' : 'border-[#CBB292]'
+                                }`}
+                              >
+                                {isChecked && '✓'}
+                              </div>
+                              <span className="text-xs text-[#2C2015]">{addon.name}</span>
+                            </div>
+                            <span className="font-serif font-bold text-[#3D2E1E] bg-[#DBD3C9]/50 px-2 py-0.5 rounded-md text-[11px]">
+                              {addon.price}
+                            </span>
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
 
-                  {/* Hair Type */}
+                  {/* Nail Shape Preference */}
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-wider text-[#3D2E1E]">Hair / Scalp Profile</label>
+                    <label className="text-xs font-bold uppercase tracking-wider text-[#3D2E1E]">Desired Nail Shape / Style</label>
                     <select
-                      value={hairType}
-                      onChange={(e) => setHairType(e.target.value)}
+                      value={nailShapePreference}
+                      onChange={(e) => setNailShapePreference(e.target.value)}
                       className="w-full bg-[#FAF7F2] border border-[#E8DFD1] rounded-xl p-3 text-xs text-[#3D2E1E] focus:outline-none"
                     >
-                      <option value="Fine / Straight">Fine / Straight</option>
-                      <option value="Medium / Straight">Medium / Straight</option>
-                      <option value="Wavy / Textured">Wavy / Textured</option>
-                      <option value="Curly / Coily">Curly / Coily</option>
-                      <option value="Dry / Sensitive Scalp">Dry / Sensitive Scalp</option>
-                      <option value="Color Treated / Bleached">Color Treated / Bleached</option>
+                      <option value="Almond / Oval">Almond / Oval</option>
+                      <option value="Squoval / Natural Square">Squoval / Natural Square</option>
+                      <option value="Square">Square</option>
+                      <option value="Coffin / Ballerina">Coffin / Ballerina</option>
+                      <option value="Stiletto / Sharp">Stiletto / Sharp</option>
+                      <option value="Round / Short Natural">Round / Short Natural</option>
                     </select>
                   </div>
 
@@ -524,14 +550,17 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       ← Back
                     </button>
 
-                    <button
-                      type="button"
-                      onClick={() => setStep(4)}
-                      className="bg-[#4A3B2C] text-[#F9F5EF] px-8 py-3 rounded-full text-xs font-medium tracking-widest uppercase hover:bg-[#32271C] flex items-center gap-2"
-                    >
-                      <span>Final Guest Details</span>
-                      <ChevronRight className="w-4 h-4 text-amber-300" />
-                    </button>
+                    <div className="text-right">
+                      <p className="text-xs font-serif font-bold text-[#3D2E1E] mb-1">Total: £{subtotalGBP} GBP</p>
+                      <button
+                        type="button"
+                        onClick={() => setStep(4)}
+                        className="bg-[#4A3B2C] text-[#F9F5EF] px-8 py-3 rounded-full text-xs font-medium tracking-widest uppercase hover:bg-[#32271C] flex items-center gap-2"
+                      >
+                        <span>Final Guest Details</span>
+                        <ChevronRight className="w-4 h-4 text-amber-300" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               )}

@@ -49,13 +49,6 @@ export const Philosophy: React.FC = () => {
                     {item.description}
                   </p>
                 </div>
-
-                <div className="pt-3 border-t border-[#A99C90]/20 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#E3A868]" />
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-[#736557]">
-                    Included Always
-                  </span>
-                </div>
               </div>
             );
           })}

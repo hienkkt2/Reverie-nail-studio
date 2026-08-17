@@ -5,96 +5,133 @@ interface LogoProps {
   theme?: 'light' | 'dark';
   className?: string;
   size?: 'sm' | 'md' | 'lg';
+  customImageSrc?: string;
 }
 
-export const LogoEmblem: React.FC<{ className?: string; size?: number }> = ({ 
-  className = "w-10 h-10", 
-  size = 48 
+export const LogoEmblem: React.FC<{ className?: string; customImageSrc?: string }> = ({ 
+  className = "w-10 h-10",
+  customImageSrc
 }) => {
+  if (customImageSrc) {
+    return (
+      <img 
+        src={customImageSrc} 
+        alt="Reverie Nail Studio" 
+        className={`shrink-0 object-contain ${className}`}
+        referrerPolicy="no-referrer"
+      />
+    );
+  }
+
   return (
     <svg 
-      viewBox="0 0 200 200" 
+      viewBox="0 0 220 220" 
       fill="none" 
       xmlns="http://www.w3.org/2000/svg" 
       className={`shrink-0 ${className}`}
       aria-label="Reverie Nail Studio Monogram"
     >
       <defs>
-        {/* Rich Metallic Gold Gradient */}
-        <linearGradient id="goldGradient" x1="20" y1="20" x2="180" y2="180" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#DFB76C" />
-          <stop offset="30%" stopColor="#C39243" />
-          <stop offset="60%" stopColor="#EED292" />
-          <stop offset="85%" stopColor="#A87930" />
-          <stop offset="100%" stopColor="#C89745" />
+        {/* Luxury Gold Shimmer Gradient */}
+        <linearGradient id="reverieGoldFoil" x1="20" y1="20" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#ECC875" />
+          <stop offset="25%" stopColor="#C99738" />
+          <stop offset="50%" stopColor="#F5DF9E" />
+          <stop offset="75%" stopColor="#B38029" />
+          <stop offset="100%" stopColor="#D9AA48" />
         </linearGradient>
 
-        {/* Deep Emboss Shadow Gradient */}
-        <linearGradient id="goldDark" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#B28236" />
-          <stop offset="100%" stopColor="#6C4C1B" />
+        {/* Shading Gradient for Calligraphic Depth */}
+        <linearGradient id="goldShade" x1="40" y1="30" x2="180" y2="190" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#BF8C30" />
+          <stop offset="50%" stopColor="#E2BD6E" />
+          <stop offset="100%" stopColor="#8C5E18" />
         </linearGradient>
 
-        <filter id="subtleGlow" x="-10%" y="-10%" width="120%" height="120%">
-          <feDropShadow dx="0" dy="1" stdDeviation="1" floodColor="#6A4E23" floodOpacity="0.2" />
+        {/* Soft Emboss Dropshadow */}
+        <filter id="goldEmboss" x="-15%" y="-15%" width="130%" height="130%">
+          <feDropShadow dx="0.5" dy="1.2" stdDeviation="1.2" floodColor="#422E13" floodOpacity="0.28" />
         </filter>
       </defs>
 
-      <g filter="url(#subtleGlow)">
+      <g filter="url(#goldEmboss)">
         {/* Outer Circular Ring */}
         <circle 
-          cx="100" 
-          cy="100" 
-          r="86" 
-          stroke="url(#goldGradient)" 
-          strokeWidth="3.5" 
+          cx="110" 
+          cy="110" 
+          r="94" 
+          stroke="url(#reverieGoldFoil)" 
+          strokeWidth="3.2" 
         />
 
-        {/* Inner Concentric Ring */}
+        {/* Inner Thin Concentric Ring */}
         <circle 
-          cx="100" 
-          cy="100" 
-          r="79" 
-          stroke="url(#goldGradient)" 
+          cx="110" 
+          cy="110" 
+          r="86" 
+          stroke="url(#reverieGoldFoil)" 
           strokeWidth="1.6" 
-          strokeOpacity="0.85" 
+          strokeOpacity="0.9" 
         />
 
-        {/* Calligraphic Script Monogram 'R' with Brush Flourish */}
-        {/* Top flourishing loop of R */}
+        {/* Calligraphic Script Monogram 'R' - Replicating logonail.jpg curves */}
+        {/* 1. Upper sweeping arch from top-left into the high curve */}
         <path
-          d="M 68 50 C 95 38, 140 52, 140 85 C 140 108, 115 118, 92 118"
-          stroke="url(#goldGradient)"
-          strokeWidth="2.8"
+          d="M 75 42 C 96 28, 126 34, 142 60 C 154 78, 148 100, 130 112 C 114 122, 94 120, 80 114"
+          stroke="url(#reverieGoldFoil)"
+          strokeWidth="2.6"
           strokeLinecap="round"
           fill="none"
         />
 
-        {/* Main curved spine of R */}
+        {/* 2. Main flowing calligraphy body of R with varied stroke profile */}
         <path
-          d="M 72 52 C 100 48, 142 62, 138 90 C 134 112, 105 116, 78 116 C 52 116, 42 86, 72 64 C 98 44, 126 62, 120 94 C 114 122, 70 148, 48 136 C 42 132, 46 124, 62 122 C 92 120, 112 112, 122 134 C 130 150, 142 138, 154 118"
-          stroke="url(#goldGradient)"
-          strokeWidth="3.6"
+          d="M 82 46 C 112 36, 146 54, 142 86 C 138 114, 108 120, 82 120 C 54 120, 44 88, 74 62 C 104 38, 134 58, 126 92 C 118 126, 72 152, 48 140 C 40 134, 46 124, 66 122 C 98 120, 118 112, 128 136 C 136 154, 150 142, 166 114"
+          stroke="url(#reverieGoldFoil)"
+          strokeWidth="3.4"
           strokeLinecap="round"
           strokeLinejoin="round"
           fill="none"
         />
 
-        {/* Inner delicate loop detail */}
+        {/* 3. Graceful inner loop flourish */}
         <path
-          d="M 52 134 C 70 134, 110 120, 112 88 C 112 70, 92 62, 74 72 C 58 82, 54 102, 70 114 C 90 126, 114 114, 124 136 C 132 152, 146 136, 156 116"
-          stroke="url(#goldGradient)"
-          strokeWidth="2.2"
+          d="M 52 138 C 72 138, 114 124, 118 90 C 118 68, 96 60, 78 72 C 60 84, 56 104, 74 116 C 94 128, 118 114, 130 138 C 138 156, 152 140, 168 112"
+          stroke="url(#goldShade)"
+          strokeWidth="2"
           strokeLinecap="round"
           fill="none"
         />
 
-        {/* Nail Polish Brush applicator tip on the right tail flourish */}
-        <g transform="translate(154, 114) rotate(45)">
-          {/* Brush Ferrule */}
-          <rect x="-2" y="-5" width="4" height="4" rx="0.5" fill="url(#goldGradient)" />
-          {/* Brush Bristles / Tip */}
-          <path d="M -2.5 -5 C -2.5 -9, 2.5 -9, 2.5 -5 Z" fill="url(#goldGradient)" />
+        {/* 4. Fine hair-line crossover accents matching the calligraphy */}
+        <path
+          d="M 48 140 C 76 138, 110 134, 134 112"
+          stroke="url(#reverieGoldFoil)"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          fill="none"
+        />
+
+        {/* 5. Nail Polish Brush Applicator Tip at the end of the right tail (166, 114) */}
+        <g transform="translate(166, 114) rotate(42)">
+          {/* Metallic Ferrule (Brush Collar) */}
+          <rect 
+            x="-2.5" 
+            y="-4.5" 
+            width="5" 
+            height="4" 
+            rx="0.8" 
+            fill="url(#reverieGoldFoil)" 
+            stroke="url(#goldShade)" 
+            strokeWidth="0.5" 
+          />
+          {/* Brush Bristles / Lacquer Applicator Tip */}
+          <path 
+            d="M -3 -4.5 C -3.2 -9, 3.2 -9, 3 -4.5 Z" 
+            fill="url(#reverieGoldFoil)" 
+            stroke="url(#goldShade)" 
+            strokeWidth="0.5" 
+          />
         </g>
       </g>
     </svg>
@@ -104,10 +141,11 @@ export const LogoEmblem: React.FC<{ className?: string; size?: number }> = ({
 export const Logo: React.FC<LogoProps> = ({ 
   variant = 'header', 
   theme = 'light',
-  className = '' 
+  className = '',
+  customImageSrc
 }) => {
   if (variant === 'emblem-only') {
-    return <LogoEmblem className={className} />;
+    return <LogoEmblem className={className} customImageSrc={customImageSrc} />;
   }
 
   const isDark = theme === 'dark';
@@ -115,13 +153,13 @@ export const Logo: React.FC<LogoProps> = ({
   if (variant === 'stacked') {
     return (
       <div className={`flex flex-col items-center text-center ${className}`}>
-        <LogoEmblem className="w-16 h-16 sm:w-20 sm:h-20 mb-2.5" />
-        <span className={`font-['Cinzel',serif] text-2xl sm:text-3xl font-semibold tracking-[0.22em] leading-none uppercase ${
+        <LogoEmblem className="w-16 h-16 sm:w-20 sm:h-20 mb-3" customImageSrc={customImageSrc} />
+        <span className={`font-['Cinzel',serif] text-2xl sm:text-3xl font-semibold tracking-[0.24em] leading-none uppercase ${
           isDark ? 'text-[#F2EEE8]' : 'text-[#332C26]'
         }`}>
           REVERIE
         </span>
-        <span className={`font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.32em] font-semibold mt-1.5 leading-none ${
+        <span className={`font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.34em] font-semibold mt-2 leading-none ${
           isDark ? 'text-[#A99C90]' : 'text-[#736557]'
         }`}>
           NAIL STUDIO
@@ -133,16 +171,16 @@ export const Logo: React.FC<LogoProps> = ({
   // Default 'header' horizontal variant
   return (
     <div className={`flex items-center gap-3 sm:gap-3.5 text-left select-none ${className}`}>
-      <LogoEmblem className="w-10 h-10 sm:w-11 sm:h-11 group-hover:scale-105 transition-transform" />
+      <LogoEmblem className="w-10 h-10 sm:w-11 sm:h-11 group-hover:scale-105 transition-transform" customImageSrc={customImageSrc} />
       <div className="flex flex-col justify-center">
-        <span className={`font-['Cinzel',serif] text-lg sm:text-xl font-semibold tracking-[0.2em] leading-tight uppercase transition-colors ${
+        <span className={`font-['Cinzel',serif] text-lg sm:text-xl font-semibold tracking-[0.22em] leading-tight uppercase transition-colors ${
           isDark 
             ? 'text-[#F2EEE8] group-hover:text-[#E3A868]' 
             : 'text-[#332C26] group-hover:text-[#8C6228]'
         }`}>
           REVERIE
         </span>
-        <span className={`font-sans text-[9px] sm:text-[10px] uppercase tracking-[0.34em] font-semibold leading-tight mt-0.5 ${
+        <span className={`font-sans text-[9px] sm:text-[10px] uppercase tracking-[0.36em] font-semibold leading-tight mt-0.5 ${
           isDark ? 'text-[#A99C90]' : 'text-[#736557]'
         }`}>
           NAIL STUDIO
@@ -151,3 +189,4 @@ export const Logo: React.FC<LogoProps> = ({
     </div>
   );
 };
+

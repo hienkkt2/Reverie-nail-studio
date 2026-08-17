@@ -16,7 +16,7 @@ export const LocationContact: React.FC = () => {
             Visit Reverie
           </h2>
           <p className="text-sm text-[#5C5046] font-normal">
-            133 High Street, West Wickham, BR4 0LU. Walk-ins welcome when space permits, or book ahead on Fresha.
+            Walk-ins welcome, or book ahead using the button below
           </p>
         </div>
 
@@ -82,19 +82,16 @@ export const LocationContact: React.FC = () => {
                 <div className="w-full">
                   <div className="flex items-center justify-between mb-1.5">
                     <strong className="text-[#332C26] uppercase tracking-wider text-[11px] font-semibold">Opening Hours</strong>
-                    <span className="bg-[#DBD3C9] text-[#332C26] text-[10px] font-semibold px-2.5 py-0.5 rounded-full">
-                      Tue – Sun Open
-                    </span>
                   </div>
                   <table className="w-full text-xs text-[#5C5046]">
                     <tbody>
                       <tr className="border-b border-[#A99C90]/15">
                         <td className="py-1.5 font-medium">Monday</td>
-                        <td className="text-right font-semibold text-[#8C2C2C]">Closed</td>
+                        <td className="text-right font-semibold text-[#332C26]">Closed</td>
                       </tr>
                       <tr className="border-b border-[#A99C90]/15">
                         <td className="py-1.5 font-medium">Tuesday – Saturday</td>
-                        <td className="text-right font-semibold text-[#332C26]">09:30 – 19:30</td>
+                        <td className="text-right font-semibold text-[#332C26]">09:30 – 19:00</td>
                       </tr>
                       <tr>
                         <td className="py-1.5 font-medium">Sunday</td>
@@ -114,7 +111,7 @@ export const LocationContact: React.FC = () => {
                 rel="noopener noreferrer"
                 className="w-full bg-[#332C26] hover:bg-[#E3A868] hover:text-[#332C26] text-[#F2EEE8] py-3.5 rounded-full text-xs font-semibold tracking-widest uppercase flex items-center justify-center gap-2 shadow-xs transition-all duration-200"
               >
-                <span>Book on Fresha</span>
+                <span>Book Now</span>
                 <ExternalLink className="w-3.5 h-3.5 opacity-80" />
               </a>
             </div>

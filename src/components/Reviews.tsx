@@ -214,8 +214,6 @@ export const Reviews: React.FC = () => {
                         {rev.author}
                       </strong>
                       <div className="flex items-center gap-1.5 text-[10px] text-[#736557] truncate">
-                        <span>{rev.service}</span>
-                        <span>·</span>
                         <span>{rev.date}</span>
                       </div>
                     </div>
@@ -257,8 +255,6 @@ export const Reviews: React.FC = () => {
                 <div>
                   <h3 className="font-serif text-lg font-bold text-[#332C26]">{selectedReview.author}</h3>
                   <div className="flex items-center gap-2 text-xs text-[#736557]">
-                    <span>{selectedReview.service}</span>
-                    <span>·</span>
                     <span>{selectedReview.date}</span>
                   </div>
                 </div>

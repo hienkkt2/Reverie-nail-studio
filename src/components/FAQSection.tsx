@@ -64,27 +64,16 @@ export const FAQSection: React.FC = () => {
         <div className="bg-[#F2EEE8] p-6 sm:p-8 rounded-2xl border border-[#A99C90]/30 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div>
             <h4 className="font-serif text-lg font-bold text-[#332C26]">Have more questions?</h4>
-            <p className="text-xs text-[#736557] mt-0.5">Call our studio directly or book your appointment online on Fresha.</p>
+            <p className="text-xs text-[#736557] mt-0.5">Call our studio directly and our team will be delighted to assist you.</p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex items-center justify-center">
             <a
               href={SALON_INFO.phoneTel}
-              className="bg-[#DBD3C9] hover:bg-[#A99C90]/40 text-[#332C26] px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider flex items-center gap-2 border border-[#A99C90]/40"
+              className="bg-[#332C26] hover:bg-[#E3A868] hover:text-[#332C26] text-[#F2EEE8] px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider flex items-center gap-2 transition-all shadow-xs"
             >
-              <Phone className="w-3.5 h-3.5 text-[#332C26]" />
+              <Phone className="w-3.5 h-3.5 text-[#E3A868]" />
               <span>{SALON_INFO.phone}</span>
-            </a>
-
-            <a
-              href={FRESHA_BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-[#332C26] hover:bg-[#E3A868] hover:text-[#332C26] text-[#F2EEE8] px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-widest flex items-center gap-2 shadow-2xs transition-colors"
-            >
-              <Calendar className="w-3.5 h-3.5" />
-              <span>Book on Fresha</span>
-              <ExternalLink className="w-3 h-3 opacity-70" />
             </a>
           </div>
         </div>
