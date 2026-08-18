@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, Play, Pause } from 'lucide-react';
+import { Play, Pause } from 'lucide-react';
 import { STUDIO_SLIDES } from '../data/spaData';
 
 export const TheStudio: React.FC = () => {
@@ -8,10 +8,6 @@ export const TheStudio: React.FC = () => {
 
   const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % STUDIO_SLIDES.length);
-  }, []);
-
-  const prevSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev - 1 + STUDIO_SLIDES.length) % STUDIO_SLIDES.length);
   }, []);
 
   // Auto-play timer (slides every 4s)
@@ -40,12 +36,8 @@ export const TheStudio: React.FC = () => {
           </p>
         </div>
 
-        {/* Studio Full Image Showcase (Expansive high-impact visual frame) */}
-        <div
-          className="max-w-6xl mx-auto"
-          onMouseEnter={() => setIsAutoPlaying(false)}
-          onMouseLeave={() => setIsAutoPlaying(true)}
-        >
+        {/* Studio Full Image Showcase (Expansive high-impact visual frame with automatic slideshow) */}
+        <div className="max-w-6xl mx-auto">
           {/* Main Image Frame - Full visual display without cropping */}
           <div className="rounded-3xl overflow-hidden shadow-2xl border border-[#A99C90]/30 bg-[#26211C] h-[400px] sm:h-[500px] md:h-[600px] lg:h-[680px] relative group">
             {STUDIO_SLIDES.map((slide, index) => {
@@ -76,24 +68,6 @@ export const TheStudio: React.FC = () => {
                 </div>
               );
             })}
-
-            {/* Prev / Next Floating Arrows */}
-            <div className="absolute top-1/2 -translate-y-1/2 left-4 right-4 sm:left-6 sm:right-6 z-20 flex items-center justify-between pointer-events-none">
-              <button
-                onClick={prevSlide}
-                aria-label="Previous Slide"
-                className="pointer-events-auto w-12 h-12 rounded-full bg-[#F2EEE8]/90 hover:bg-[#332C26] hover:text-[#F2EEE8] text-[#332C26] border border-[#A99C90]/40 shadow-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-xs"
-              >
-                <ChevronLeft className="w-6 h-6" />
-              </button>
-              <button
-                onClick={nextSlide}
-                aria-label="Next Slide"
-                className="pointer-events-auto w-12 h-12 rounded-full bg-[#F2EEE8]/90 hover:bg-[#332C26] hover:text-[#F2EEE8] text-[#332C26] border border-[#A99C90]/40 shadow-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-xs"
-              >
-                <ChevronRight className="w-6 h-6" />
-              </button>
-            </div>
 
             {/* Slide Index Counter pill at bottom right */}
             <div className="absolute bottom-5 right-5 z-20">

@@ -51,7 +51,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateTo, onOpenFullMenu }) => {
                 </button>
               </div>
 
-              {/* 4.9 Google • 133 High Street, West Wickham in a single capsule badge */}
+              {/* 4.9 Google • 133 High Street, West Wickham, BR4 0LU in a single capsule badge */}
               <div className="pt-2 flex items-center justify-center lg:justify-start">
                 <div className="inline-flex items-center gap-2 sm:gap-2.5 bg-[#F2EEE8] border border-[#A99C90]/40 px-3.5 py-1.5 rounded-full shadow-2xs text-xs sm:text-[13px] text-[#332C26]">
                   <div className="inline-flex items-center gap-1">
@@ -63,7 +63,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateTo, onOpenFullMenu }) => {
                   <span className="text-[#A99C90]/70">•</span>
 
                   <span className="text-[#5C5046] font-medium whitespace-nowrap">
-                    133 High Street, West Wickham
+                    133 High Street, West Wickham, BR4 0LU
                   </span>
                 </div>
               </div>

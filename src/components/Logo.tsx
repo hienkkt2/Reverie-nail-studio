@@ -1,4 +1,5 @@
 import React from 'react';
+import reverieLogoImg from '../assets/images/logo99.png';
 
 interface LogoProps {
   variant?: 'header' | 'stacked' | 'emblem-only';
@@ -10,14 +11,14 @@ interface LogoProps {
 
 export const LogoEmblem: React.FC<{ className?: string; customImageSrc?: string }> = ({ 
   className = "w-10 h-10",
-  customImageSrc
+  customImageSrc = reverieLogoImg
 }) => {
   if (customImageSrc) {
     return (
       <img 
         src={customImageSrc} 
         alt="Reverie Nail Studio" 
-        className={`shrink-0 object-contain ${className}`}
+        className={`shrink-0 object-contain drop-shadow-xs ${className}`}
         referrerPolicy="no-referrer"
       />
     );

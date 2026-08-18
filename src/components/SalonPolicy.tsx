@@ -1,6 +1,6 @@
 import React from 'react';
-import { ShieldCheck, Clock, Sparkles, HeartHandshake, ArrowUpRight, Calendar, ExternalLink, FileText, Phone } from 'lucide-react';
-import { SALON_INFO, FRESHA_BOOKING_URL, DETAILED_SALON_POLICY } from '../data/spaData';
+import { ShieldCheck, Clock, HeartHandshake, ArrowUpRight, FileText } from 'lucide-react';
+import { DETAILED_SALON_POLICY } from '../data/spaData';
 
 interface SalonPolicyProps {
   onOpenPolicyModal?: () => void;
@@ -12,12 +12,6 @@ const POLICY_HIGHLIGHTS = [
     icon: ShieldCheck,
     title: '7-Day Quality Guarantee',
     description: 'Gel polish, BIAB, acrylics and extensions are guaranteed for 7 days. If chipping or lifting occurs, we repair them free of charge.',
-  },
-  {
-    id: 'hygiene',
-    icon: Sparkles,
-    title: 'Medical-Grade Sanitisation',
-    description: 'All metal instruments are sealed and autoclaved between clients. Disposable files, buffers, and pedicure tub liners.',
   },
   {
     id: 'appointments',
@@ -54,8 +48,8 @@ export const SalonPolicy: React.FC<SalonPolicyProps> = ({ onOpenPolicyModal }) =
           </p>
         </div>
 
-        {/* 4 Summary Highlight Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        {/* 3 Summary Highlight Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {POLICY_HIGHLIGHTS.map((item) => {
             const IconComp = item.icon;
             return (
