@@ -7,7 +7,7 @@ import studio4Img from '../assets/images/studio4.jpg';
 import studio5Img from '../assets/images/studio5.jpg';
 import nailchanImg from '../assets/images/nailchan.jpg';
 
-export const FRESHA_BOOKING_URL = 'https://www.fresha.com/en-GB/a/reverie-nail-studio-west-wickham-133-high-street-iahgkjhe?pId=2873666';
+export const FRESHA_BOOKING_URL = 'https://www.fresha.com/en-GB/a/reverie-nail-studio-west-wickham-133-high-street-iahgkjhe/all-offer?menu=true&pId=2873666&rwg_token=ALcMQYaAFGHbFHcYt62evkZTO2GU0XeskNMoD2Z6J0rm55h5ifkQwcPSRcW9f9pseE1vO3XRlL1qmFpFbsnkIiow1wOhNcvy4g==';
 export const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/2TzY5SyqYPgQvU237';
 export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61589489720653';
 export const INSTAGRAM_URL = 'https://www.instagram.com/reverie.nail.studio';

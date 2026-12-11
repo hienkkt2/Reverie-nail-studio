@@ -17,7 +17,7 @@ const RECENT_WORK_SLIDES = [
   {
     id: 'work-1',
     image: imgA1_2,
-    title: 'Clean Russian BIAB & Micro French',
+    title: 'Clean BIAB & Micro French',
     tag: 'Signature BIAB & Clean Micro French',
     description: 'Ultra-clean natural nude sheer BIAB builder base with razor-sharp micro white French tips, perfect cuticles, and glass-mirror shine.',
     handle: '@reverie.nail.studio',
